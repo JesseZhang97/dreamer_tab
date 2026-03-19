@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-family-body: "SF Pro Text", "Segoe UI", "Helvetica Neue", sans-serif;
+
+  --color-ink: oklch(0.22 0.02 246);
+  --color-ink-soft: oklch(0.42 0.02 246);
+  --color-paper: oklch(0.98 0.01 90);
+  --color-paper-deep: oklch(0.92 0.02 90);
+  --color-night: oklch(0.18 0.01 250);
+  --color-night-deep: oklch(0.11 0.01 250);
+
+  --color-accent: oklch(0.73 0.14 186);
+  --color-accent-strong: oklch(0.62 0.17 186);
+  --color-warm: oklch(0.82 0.08 75);
+  --color-danger: oklch(0.63 0.22 24);
+
+  --color-glass-bg: oklch(1 0 0 / 0.54);
+  --color-glass-bg-strong: oklch(0.99 0.01 90 / 0.7);
+  --color-glass-border: oklch(1 0 0 / 0.35);
+  --color-glass-shadow: 0 30px 90px oklch(0.27 0.04 230 / 0.12);
+
+  --color-glass-bg-dark: oklch(0.19 0.01 255 / 0.66);
+  --color-glass-bg-strong-dark: oklch(0.24 0.01 255 / 0.82);
+  --color-glass-border-dark: oklch(1 0 0 / 0.08);
+  --color-glass-shadow-dark: 0 30px 90px oklch(0 0 0 / 0.4);
+
+  --shadow-soft: 0 14px 32px oklch(0.19 0.02 250 / 0.08);
+  --shadow-focus: 0 0 0 2px oklch(0.73 0.14 186 / 0.35);
+
+  --radius-card: 28px;
+  --radius-panel: 34px;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 420ms;
+
+  --color-group-grey: #5f6368;
+  --color-group-blue: #1a73e8;
+  --color-group-red: #d93025;
+  --color-group-yellow: #f9ab00;
+  --color-group-green: #188038;
+  --color-group-pink: #d01884;
+  --color-group-purple: #a142f4;
+  --color-group-cyan: #007b83;
+  --color-group-orange: #e8710a;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: var(--font-family-body);
+    color: var(--color-ink);
+    background:
+      radial-gradient(circle at top left, oklch(0.97 0.05 90), transparent 32%),
+      radial-gradient(circle at right, oklch(0.93 0.03 184 / 0.55), transparent 28%),
+      linear-gradient(140deg, oklch(0.99 0.01 90), oklch(0.94 0.02 220));
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    color: oklch(0.95 0 0);
+    background:
+      radial-gradient(circle at top left, oklch(0.38 0.05 205 / 0.24), transparent 28%),
+      radial-gradient(circle at right, oklch(0.34 0.08 180 / 0.16), transparent 24%),
+      linear-gradient(135deg, var(--color-night), var(--color-night-deep));
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html,
+  body,
+  #app {
+    @apply min-h-screen;
+  }
+
+  body {
+    @apply m-0 antialiased;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  ::selection {
+    background: oklch(0.73 0.14 186 / 0.22);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: linear-gradient(
+      180deg,
+      var(--color-glass-bg-strong),
+      var(--color-glass-bg)
+    );
+    border: 1px solid var(--color-glass-border);
+    box-shadow: var(--shadow-soft), var(--color-glass-shadow);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+  }
+
+  .dark .glass-panel {
+    background: linear-gradient(
+      180deg,
+      var(--color-glass-bg-strong-dark),
+      var(--color-glass-bg-dark)
+    );
+    border-color: var(--color-glass-border-dark);
+    box-shadow: var(--color-glass-shadow-dark);
+  }
+
+  .focus-ring {
+    transition:
+      box-shadow var(--duration-fast) var(--ease-spring),
+      border-color var(--duration-fast) var(--ease-spring);
+  }
+
+  .focus-ring:focus-visible {
+    box-shadow: var(--shadow-focus);
+    outline: none;
+  }
+}

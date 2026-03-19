@@ -1,0 +1,38 @@
+{
+  "name": "dreamer-tab",
+  "description": "A beautiful Chrome new tab extension with tab groups, shortcuts, and LLM integration",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --localstorage-file=.wxt-localstorage ./node_modules/wxt/bin/wxt.mjs",
+    "build": "node --localstorage-file=.wxt-localstorage ./node_modules/wxt/bin/wxt.mjs build",
+    "zip": "node --localstorage-file=.wxt-localstorage ./node_modules/wxt/bin/wxt.mjs zip",
+    "compile": "tsc --noEmit",
+    "agentation:mcp": "agentation-mcp server --port 4747",
+    "agentation:doctor": "agentation-mcp doctor",
+    "postinstall": "node --localstorage-file=.wxt-localstorage ./node_modules/wxt/bin/wxt.mjs prepare"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "clsx": "^2.1.1",
+    "nanoid": "^5.1.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/chrome": "^0.1.13",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@wxt-dev/module-react": "^1.1.5",
+    "agentation": "^2.3.3",
+    "agentation-mcp": "^1.2.0",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.3",
+    "wxt": "^0.20.20"
+  }
+}
