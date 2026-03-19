@@ -14,7 +14,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
         <div
           key={toast.id}
           className={cn(
-            'pointer-events-auto glass-panel rounded-[24px] border px-4 py-4 text-sm shadow-[0_18px_50px_oklch(0_0_0_/_0.16)]',
+            'pointer-events-auto glass-panel rounded-[24px] px-4 py-4 text-sm',
             toast.tone === 'danger'
               ? 'border-[color:var(--color-danger)]/30'
               : 'border-white/30',
@@ -23,15 +23,11 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="font-medium">{toast.title}</div>
-              {toast.description ? (
-                <div className="mt-1 text-[color:var(--color-ink-soft)] dark:text-white/60">
-                  {toast.description}
-                </div>
-              ) : null}
+              {toast.description ? <div className="mt-1 text-[color:var(--color-ink-soft)]">{toast.description}</div> : null}
             </div>
             <button
               type="button"
-              className="text-xs text-[color:var(--color-ink-soft)] dark:text-white/60"
+              className="text-xs text-[color:var(--color-ink-soft)] hover:text-[color:var(--color-ink)]"
               onClick={() => onDismiss(toast.id)}
             >
               Dismiss

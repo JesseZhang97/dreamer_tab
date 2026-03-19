@@ -35,28 +35,22 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/20 px-4 backdrop-blur-md dark:bg-black/45"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[oklch(0.92_0.008_240_/_0.52)] px-4 backdrop-blur-xl"
       role="presentation"
       onClick={onClose}
     >
       <div
-        className={cn(
-          'glass-panel w-full max-w-xl rounded-[var(--radius-panel)] border border-white/30 p-6 text-[color:var(--color-ink)] shadow-[0_30px_120px_oklch(0_0_0_/_0.24)] dark:text-white',
-        )}
+        className={cn('glass-panel w-full max-w-xl rounded-[var(--radius-panel)] p-6 text-[color:var(--color-ink)]')}
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-5 space-y-2">
-          <h2 id="modal-title" className="font-[var(--font-family-display)] text-3xl font-semibold">
+          <h2 id="modal-title" className="font-[var(--font-family-display)] text-3xl font-semibold tracking-[-0.03em]">
             {title}
           </h2>
-          {description ? (
-            <p className="text-sm leading-6 text-[color:var(--color-ink-soft)] dark:text-white/60">
-              {description}
-            </p>
-          ) : null}
+          {description ? <p className="text-sm leading-6 text-[color:var(--color-ink-soft)]">{description}</p> : null}
         </div>
         <div className="space-y-4">{children}</div>
         {footer ? <div className="mt-6 flex justify-end gap-3">{footer}</div> : null}

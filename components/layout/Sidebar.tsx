@@ -14,7 +14,7 @@ export function Sidebar({ collapsed, onToggle, header, footer, children }: Sideb
   return (
     <aside
       className={cn(
-        'glass-panel flex min-h-[calc(100vh-3rem)] flex-col rounded-[var(--radius-panel)] border border-white/30 p-4 transition-all duration-[var(--duration-normal)] ease-[var(--ease-spring)]',
+        'glass-panel flex min-h-[calc(100vh-3rem)] flex-col rounded-[var(--radius-panel)] p-4 transition-all duration-[var(--duration-normal)] ease-[var(--ease-spring)]',
         collapsed ? 'w-[94px]' : 'w-full max-w-[320px]',
       )}
     >

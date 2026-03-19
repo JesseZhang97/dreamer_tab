@@ -52,7 +52,7 @@ export function ArchivedGroupListItem({
   };
 
   return (
-    <section className="rounded-[26px] border border-white/20 bg-white/32 p-4 transition dark:border-white/10 dark:bg-white/5">
+    <section className="glass-subtle rounded-[26px] p-4 transition">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -60,13 +60,13 @@ export function ArchivedGroupListItem({
               className="inline-flex h-2.5 w-2.5 rounded-full"
               style={{ backgroundColor: `var(--color-group-${archivedGroup.color})` }}
             />
-            <span className="rounded-full border border-white/20 bg-white/45 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-ink-soft)] dark:border-white/10 dark:bg-white/8 dark:text-white/45">
+            <span className="glass-chip rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-ink-soft)]">
               {SOURCE_LABELS[archivedGroup.source]}
             </span>
-            <span className="text-xs text-[color:var(--color-ink-soft)] dark:text-white/45">
+            <span className="text-xs text-[color:var(--color-ink-soft)]">
               {archivedGroup.tabs.length} tabs
             </span>
-            <span className="text-xs text-[color:var(--color-ink-soft)] dark:text-white/45">
+            <span className="text-xs text-[color:var(--color-ink-soft)]">
               Updated {formatRelativeTime(archivedGroup.updatedAt)}
             </span>
           </div>
@@ -91,7 +91,7 @@ export function ArchivedGroupListItem({
             />
           ) : (
             <button type="button" className="block text-left" onDoubleClick={() => setEditing(true)}>
-              <h3 className="truncate font-[var(--font-family-display)] text-2xl font-semibold leading-tight">
+              <h3 className="truncate font-[var(--font-family-display)] text-2xl font-semibold leading-tight tracking-[-0.03em]">
                 {archivedGroup.title}
               </h3>
             </button>
@@ -102,7 +102,7 @@ export function ArchivedGroupListItem({
               {archivedGroup.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-[color:var(--color-accent)]/12 px-2.5 py-1 text-[11px] font-medium text-[color:var(--color-accent-strong)] dark:bg-[color:var(--color-accent)]/18 dark:text-[color:var(--color-accent)]"
+                  className="glass-chip rounded-full px-2.5 py-1 text-[11px] font-medium text-[color:var(--color-accent-strong)]"
                 >
                   #{tag}
                 </span>
@@ -146,7 +146,7 @@ export function ArchivedGroupListItem({
         )}
       >
         <div className="overflow-hidden">
-          <div className="space-y-2 border-t border-white/15 pt-4 dark:border-white/10">
+          <div className="space-y-2 border-t border-white/18 pt-4">
             {archivedGroup.tabs.map((tab) => (
               <ArchivedTabRow key={tab.id} tab={tab} onOpen={onOpenTab} />
             ))}

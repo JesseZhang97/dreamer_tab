@@ -80,7 +80,7 @@ export function TabGroupsPanel({
 
       <TabGroupSnapshots snapshots={snapshots} onRestore={onRestoreSnapshot} />
 
-      {loading ? <div className="text-sm text-[color:var(--color-ink-soft)] dark:text-white/55">Refreshing…</div> : null}
+      {loading ? <div className="text-sm text-[color:var(--color-ink-soft)]">Refreshing…</div> : null}
     </div>
   );
 }

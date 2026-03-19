@@ -12,36 +12,11 @@ import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { useSettings } from '@/hooks/useSettings';
 import { useShortcuts } from '@/hooks/useShortcuts';
 import { useTabGroups } from '@/hooks/useTabGroups';
-import { useTheme } from '@/hooks/useTheme';
 import { useToast } from '@/hooks/useToast';
 import type { CommandItem } from '@/lib/types';
 
-function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-
-  return (
-    <div className="flex items-center gap-2 rounded-full bg-white/55 p-1 dark:bg-white/7">
-      {(['system', 'light', 'dark'] as const).map((option) => (
-        <button
-          key={option}
-          type="button"
-          className={`rounded-full px-3 py-2 text-xs font-medium transition ${
-            theme === option
-              ? 'bg-[color:var(--color-accent)] text-slate-950'
-              : 'text-[color:var(--color-ink-soft)] dark:text-white/60'
-          }`}
-          onClick={() => void setTheme(option)}
-        >
-          {option}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function AppShell() {
   const { settings, updateSettings } = useSettings();
-  const themeController = useTheme();
   const tabGroups = useTabGroups();
   const archivedGroups = useArchivedGroups();
   const shortcuts = useShortcuts();
@@ -109,29 +84,9 @@ function AppShell() {
             pushToast({ title: 'Ungrouped tabs archived' });
           },
         },
-        {
-          id: 'action-toggle-theme',
-          type: 'action',
-          label: `Switch to ${
-            themeController.theme === 'dark'
-              ? 'light'
-              : themeController.theme === 'light'
-                ? 'system'
-                : 'dark'
-          } theme`,
-          keywords: ['theme', 'appearance'],
-          action: () =>
-            themeController.setTheme(
-              themeController.theme === 'dark'
-                ? 'light'
-                : themeController.theme === 'light'
-                  ? 'system'
-                  : 'dark',
-            ),
-        },
       ],
     }),
-    [archivedGroups, pushToast, shortcuts, tabGroups, themeController],
+    [archivedGroups, pushToast, shortcuts, tabGroups],
   );
 
   useKeyboardShortcuts({
@@ -241,7 +196,6 @@ function AppShell() {
             />
           }
           splitRatio={settings?.workspaceSplit ?? 40}
-          toolbar={<ThemeToggle />}
           onSplitRatioChange={(ratio) => {
             void updateSettings({ workspaceSplit: ratio });
           }}

@@ -18,10 +18,10 @@ export function CommandResultItem({
     <button
       type="button"
       className={cn(
-        'flex w-full items-center justify-between gap-4 rounded-2xl px-3 py-3 text-left transition',
+        'focus-ring flex w-full items-center justify-between gap-4 rounded-2xl border px-3 py-3 text-left transition',
         selected
-          ? 'bg-[color:var(--color-accent)]/90 text-slate-950'
-          : 'hover:bg-white/45 dark:hover:bg-white/6',
+          ? 'glass-chip-active border-transparent'
+          : 'border-transparent hover:bg-white/44 hover:border-white/35',
       )}
       onMouseEnter={onMouseEnter}
       onClick={onSelect}

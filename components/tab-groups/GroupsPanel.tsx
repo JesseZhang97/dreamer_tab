@@ -110,7 +110,7 @@ export function GroupsPanel({
     <div className="flex h-full flex-col gap-4">
       <div className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <p className="max-w-[36ch] text-sm leading-6 text-[color:var(--color-ink-soft)] dark:text-white/55">
+          <p className="max-w-[36ch] text-sm leading-6 text-[color:var(--color-ink-soft)]">
             Archive live groups into a searchable stack, then restore any session when you need it.
           </p>
 
@@ -177,15 +177,15 @@ export function GroupsPanel({
         ) : null}
       </div>
 
-      <section className="rounded-[24px] border border-white/20 bg-white/25 p-3 dark:border-white/10 dark:bg-white/4">
+      <section className="glass-subtle rounded-[24px] p-3">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div>
-            <h3 className="font-[var(--font-family-display)] text-2xl font-semibold">Live Imports</h3>
-            <p className="text-sm text-[color:var(--color-ink-soft)] dark:text-white/50">
+            <h3 className="font-[var(--font-family-display)] text-2xl font-semibold tracking-[-0.03em]">Live Imports</h3>
+            <p className="text-sm text-[color:var(--color-ink-soft)]">
               Pull open groups into the archive without losing the live session.
             </p>
           </div>
-          <span className="text-xs text-[color:var(--color-ink-soft)] dark:text-white/45">
+          <span className="glass-chip rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-ink-soft)]">
             {liveGroups.length} groups
           </span>
         </div>
@@ -195,7 +195,7 @@ export function GroupsPanel({
             {liveGroups.map((group) => (
               <div
                 key={group.id}
-                className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/40 px-3 py-2 dark:border-white/10 dark:bg-white/5"
+                className="glass-row flex items-center gap-3 rounded-2xl px-3 py-2"
               >
                 <span
                   className="inline-flex h-2.5 w-2.5 rounded-full"
@@ -205,7 +205,7 @@ export function GroupsPanel({
                   <div className="truncate text-sm font-medium">
                     {group.title || 'Untitled Group'}
                   </div>
-                  <div className="text-xs text-[color:var(--color-ink-soft)] dark:text-white/45">
+                  <div className="text-xs text-[color:var(--color-ink-soft)]">
                     Window {group.windowId} · {group.tabs.length} tabs
                   </div>
                 </div>
@@ -222,7 +222,7 @@ export function GroupsPanel({
           <EmptyState
             title="No live groups"
             description="Create or reopen a Chrome tab group and it will appear here."
-            className="bg-white/20 dark:bg-white/4"
+            className="bg-white/18"
           />
         )}
       </section>
@@ -258,7 +258,7 @@ export function GroupsPanel({
                 : 'Archive a live group or capture ungrouped tabs to start building your stack.'
             }
             icon="≣"
-            className="bg-white/20 dark:bg-white/4"
+            className="bg-white/18"
           />
         )}
       </div>

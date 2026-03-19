@@ -18,7 +18,7 @@ export function GroupColorPicker({ value, colors, onChange }: GroupColorPickerPr
           variant="ghost"
           className={cn(
             'h-9 px-3 text-xs capitalize',
-            value === color && 'bg-white/80 dark:bg-white/14',
+            value === color && 'glass-chip border-[color:var(--color-accent-strong)]/14 bg-white/70 text-[color:var(--color-accent-strong)]',
           )}
           onClick={() => onChange(color)}
         >

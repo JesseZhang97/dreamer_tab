@@ -73,7 +73,7 @@ export function ShortcutsGrid() {
 
   return (
     <>
-      {loading ? <div className="text-sm text-[color:var(--color-ink-soft)] dark:text-white/55">Loading shortcuts...</div> : null}
+      {loading ? <div className="text-sm text-[color:var(--color-ink-soft)]">Loading shortcuts...</div> : null}
       {error ? <EmptyState title="Shortcuts unavailable" description={error} icon="!" /> : null}
       {!loading && !error && shortcuts.length === 0 ? (
         <EmptyState

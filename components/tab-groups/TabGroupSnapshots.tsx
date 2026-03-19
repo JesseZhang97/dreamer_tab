@@ -10,10 +10,10 @@ interface TabGroupSnapshotsProps {
 
 export function TabGroupSnapshots({ snapshots, onRestore }: TabGroupSnapshotsProps) {
   return (
-    <section className="rounded-[26px] border border-white/25 bg-white/35 p-4 dark:border-white/10 dark:bg-white/5">
+    <section className="glass-subtle rounded-[26px] p-4">
       <div className="mb-3">
-        <h3 className="font-[var(--font-family-display)] text-2xl font-semibold">Snapshots</h3>
-        <p className="text-sm text-[color:var(--color-ink-soft)] dark:text-white/55">
+        <h3 className="font-[var(--font-family-display)] text-2xl font-semibold tracking-[-0.03em]">Snapshots</h3>
+        <p className="text-sm text-[color:var(--color-ink-soft)]">
           Saved group layouts stay local to this browser.
         </p>
       </div>
@@ -23,11 +23,11 @@ export function TabGroupSnapshots({ snapshots, onRestore }: TabGroupSnapshotsPro
           {snapshots.map((snapshot) => (
             <div
               key={snapshot.id}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/45 px-4 py-3 dark:border-white/10 dark:bg-white/6"
+              className="glass-row flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
             >
               <div className="min-w-0">
                 <div className="truncate text-sm font-medium">{snapshot.title || 'Untitled Snapshot'}</div>
-                <div className="text-xs text-[color:var(--color-ink-soft)] dark:text-white/50">
+                <div className="text-xs text-[color:var(--color-ink-soft)]">
                   {snapshot.tabs.length} tab{snapshot.tabs.length === 1 ? '' : 's'} ·{' '}
                   {formatRelativeTime(snapshot.savedAt)}
                 </div>
@@ -42,7 +42,7 @@ export function TabGroupSnapshots({ snapshots, onRestore }: TabGroupSnapshotsPro
         <EmptyState
           title="No snapshots yet"
           description="Use the group actions to capture a layout snapshot."
-          className="bg-white/25 dark:bg-white/4"
+          className="bg-white/18"
         />
       )}
     </section>

@@ -22,7 +22,7 @@ export function CommandResults({
 }: CommandResultsProps) {
   if (items.length === 0) {
     return (
-      <div className="rounded-[24px] border border-dashed border-white/30 px-4 py-10 text-center text-sm text-[color:var(--color-ink-soft)] dark:border-white/10 dark:text-white/55">
+      <div className="glass-subtle rounded-[24px] border border-dashed px-4 py-10 text-center text-sm text-[color:var(--color-ink-soft)]">
         No commands match this query.
       </div>
     );
@@ -34,7 +34,7 @@ export function CommandResults({
     <div className="max-h-[420px] space-y-4 overflow-y-auto pr-1">
       {sections.map((section) => (
         <section key={section.label}>
-          <div className="mb-2 text-xs uppercase tracking-[0.24em] text-[color:var(--color-ink-soft)] dark:text-white/50">
+          <div className="mb-2 px-2 text-[11px] uppercase tracking-[0.28em] text-[color:var(--color-ink-soft)]">
             {section.label}
           </div>
           <div className="space-y-1">

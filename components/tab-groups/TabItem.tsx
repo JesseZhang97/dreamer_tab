@@ -14,12 +14,12 @@ export function TabItem({ tab, onActivate }: TabItemProps) {
       className={cn(
         'group flex w-full items-center gap-3 rounded-2xl border px-3 py-2 text-left transition-all duration-[var(--duration-fast)] ease-[var(--ease-spring)]',
         tab.active
-          ? 'border-[color:var(--color-accent)]/40 bg-[color:var(--color-accent)]/10'
-          : 'border-white/20 bg-white/40 hover:bg-white/65 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10',
+          ? 'glass-chip border-[color:var(--color-accent-strong)]/14 bg-white/68'
+          : 'glass-row hover:bg-white/62',
       )}
       onClick={() => void onActivate(tab.id)}
     >
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/70 text-sm dark:bg-white/10">
+      <div className="glass-subtle flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl text-sm">
         {tab.favIconUrl ? (
           <img
             src={tab.favIconUrl}
@@ -33,9 +33,7 @@ export function TabItem({ tab, onActivate }: TabItemProps) {
       </div>
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-medium">{tab.title}</div>
-        <div className="truncate text-xs text-[color:var(--color-ink-soft)] dark:text-white/50">
-          {tab.url || 'No URL'}
-        </div>
+        <div className="truncate text-xs text-[color:var(--color-ink-soft)]">{tab.url || 'No URL'}</div>
       </div>
       <IconButton
         className={cn('h-8 w-8 shrink-0 opacity-0 transition-opacity group-hover:opacity-100', tab.pinned && 'opacity-100')}

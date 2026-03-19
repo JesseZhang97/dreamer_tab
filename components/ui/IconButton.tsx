@@ -11,7 +11,7 @@ export function IconButton({
     <button
       type={type}
       className={cn(
-        'focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/55 text-[color:var(--color-ink)] transition-all duration-[var(--duration-fast)] ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:bg-white/75 dark:bg-white/6 dark:text-white dark:hover:bg-white/12',
+        'focus-ring glass-chip inline-flex h-10 w-10 items-center justify-center rounded-full text-[color:var(--color-ink)] transition-all duration-[var(--duration-fast)] ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:text-[color:var(--color-accent-strong)]',
         className,
       )}
       {...props}

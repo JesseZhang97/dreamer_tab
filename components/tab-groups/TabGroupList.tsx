@@ -32,10 +32,10 @@ export function TabGroupList({
 }: TabGroupListProps) {
   return (
     <div className="space-y-4">
-      <section className="rounded-[26px] border border-white/25 bg-white/40 p-4 dark:border-white/10 dark:bg-white/6">
+      <section className="glass-subtle rounded-[26px] p-4">
         <div className="mb-3">
-          <h3 className="font-[var(--font-family-display)] text-2xl font-semibold">Groups</h3>
-          <p className="text-sm text-[color:var(--color-ink-soft)] dark:text-white/55">
+          <h3 className="font-[var(--font-family-display)] text-2xl font-semibold tracking-[-0.03em]">Groups</h3>
+          <p className="text-sm text-[color:var(--color-ink-soft)]">
             Open tab groups across the current Chrome profile.
           </p>
         </div>
@@ -63,17 +63,17 @@ export function TabGroupList({
               title="No groups yet"
               description="Open tab groups from this Chrome profile will appear here."
               icon="◐"
-              className="bg-white/25 dark:bg-white/4"
+              className="bg-white/18"
             />
           )}
         </div>
       </section>
 
-      <section className="rounded-[26px] border border-white/25 bg-white/40 p-4 dark:border-white/10 dark:bg-white/6">
+      <section className="glass-subtle rounded-[26px] p-4">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div>
-            <h3 className="font-[var(--font-family-display)] text-2xl font-semibold">Other Tabs</h3>
-            <p className="text-sm text-[color:var(--color-ink-soft)] dark:text-white/55">
+            <h3 className="font-[var(--font-family-display)] text-2xl font-semibold tracking-[-0.03em]">Other Tabs</h3>
+            <p className="text-sm text-[color:var(--color-ink-soft)]">
               Ungrouped tabs in the current window.
             </p>
           </div>
@@ -89,7 +89,7 @@ export function TabGroupList({
           <EmptyState
             title="No ungrouped tabs"
             description="Everything in the current query is already grouped."
-            className="bg-white/25 dark:bg-white/4"
+            className="bg-white/18"
           />
         )}
       </section>

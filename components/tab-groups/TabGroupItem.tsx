@@ -56,7 +56,7 @@ export function TabGroupItem({
   };
 
   return (
-    <section className="space-y-3 rounded-[26px] border border-white/25 bg-white/40 p-4 dark:border-white/10 dark:bg-white/6">
+    <section className="glass-subtle space-y-3 rounded-[26px] p-4">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -64,7 +64,7 @@ export function TabGroupItem({
               className="inline-flex h-2.5 w-2.5 rounded-full"
               style={{ backgroundColor: `var(--color-group-${group.color})` }}
             />
-            <span className="rounded-full border border-white/20 bg-white/35 px-2.5 py-1 text-[10px] uppercase tracking-[0.24em] text-[color:var(--color-ink-soft)] dark:border-white/10 dark:bg-white/6 dark:text-white/45">
+            <span className="glass-chip rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.24em] text-[color:var(--color-ink-soft)]">
               Window {group.windowId}
             </span>
           </div>
@@ -90,10 +90,10 @@ export function TabGroupItem({
               className="block text-left"
               onDoubleClick={() => setEditing(true)}
             >
-              <h3 className="font-[var(--font-family-display)] text-2xl font-semibold leading-tight">
+              <h3 className="font-[var(--font-family-display)] text-2xl font-semibold leading-tight tracking-[-0.03em]">
                 {group.title || 'Untitled Group'}
               </h3>
-              <p className="mt-1 text-sm text-[color:var(--color-ink-soft)] dark:text-white/55">
+              <p className="mt-1 text-sm text-[color:var(--color-ink-soft)]">
                 {group.tabs.length} tab{group.tabs.length === 1 ? '' : 's'}
               </p>
             </button>
@@ -146,7 +146,7 @@ export function TabGroupItem({
           <EmptyState
             title="No tabs in this group"
             description="The live query is in sync, but the group currently has no tabs."
-            className="bg-white/25 dark:bg-white/4"
+            className="bg-white/18"
           />
         )
       ) : null}

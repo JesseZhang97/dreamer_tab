@@ -23,12 +23,12 @@ export function CommandPalette({ sources }: CommandPaletteProps) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-slate-950/18 px-4 pt-[10vh] backdrop-blur-md dark:bg-black/45"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-[oklch(0.92_0.008_240_/_0.56)] px-4 pt-[10vh] backdrop-blur-xl"
       onClick={palette.closePalette}
       role="presentation"
     >
       <div
-        className="glass-panel w-full max-w-2xl rounded-[32px] border border-white/30 p-4 shadow-[0_40px_120px_oklch(0_0_0_/_0.24)]"
+        className="glass-panel w-full max-w-2xl rounded-[32px] p-4"
         role="dialog"
         aria-modal="true"
         onClick={(event) => event.stopPropagation()}

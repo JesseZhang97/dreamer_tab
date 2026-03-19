@@ -80,15 +80,18 @@ export function MainArea({
         gridTemplateColumns: `minmax(320px, calc(${draftSplitRatio}% - 6px)) 12px minmax(420px, calc(${100 - draftSplitRatio}% - 6px))`,
       }}
     >
-      <GlassCard className="flex min-h-[calc(100vh-3rem)] flex-col overflow-hidden">
-        <div className="mb-6 flex items-start justify-between gap-4">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[color:var(--color-ink-soft)] dark:text-white/50">
+      <GlassCard className="flex min-h-[calc(100vh-3rem)] flex-col overflow-hidden px-6 py-6 sm:px-7">
+        <div className="mb-7 flex items-start justify-between gap-4">
+          <div className="max-w-[24rem]">
+            <p className="text-[11px] uppercase tracking-[0.34em] text-[color:var(--color-ink-soft)]">
               Quick Access
             </p>
-            <h2 className="mt-2 font-[var(--font-family-display)] text-4xl font-semibold">
+            <h2 className="mt-3 font-[var(--font-family-display)] text-4xl font-semibold tracking-[-0.05em] text-[color:var(--color-accent-strong)] sm:text-[2.85rem]">
               Shortcut Garden
             </h2>
+            <p className="mt-3 text-sm leading-6 text-[color:var(--color-ink-soft)]">
+              A calm launch surface for the links you open constantly.
+            </p>
           </div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto pr-1">{shortcuts}</div>
@@ -98,7 +101,7 @@ export function MainArea({
         <div
           className={cn(
             'group absolute inset-y-0 left-1/2 w-3 -translate-x-1/2 rounded-full transition',
-            dragging ? 'bg-[color:var(--color-accent)]/25' : 'bg-transparent',
+            dragging ? 'bg-[color:var(--color-accent)]/12' : 'bg-transparent',
           )}
         >
           <button
@@ -110,19 +113,22 @@ export function MainArea({
               startDragging(event.clientX);
             }}
           />
-          <div className="pointer-events-none absolute left-1/2 top-1/2 flex h-20 w-[5px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[color:var(--color-ink-soft)]/18 transition group-hover:bg-[color:var(--color-accent)]/45 dark:bg-white/15 dark:group-hover:bg-[color:var(--color-accent)]/55" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 flex h-24 w-[5px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[color:var(--color-ink-soft)]/16 transition group-hover:bg-[color:var(--color-accent-strong)]/42" />
         </div>
       </div>
 
-      <GlassCard className="flex min-h-[calc(100vh-3rem)] flex-col overflow-hidden">
-        <div className="mb-6 flex items-start justify-between gap-4">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[color:var(--color-ink-soft)] dark:text-white/50">
+      <GlassCard className="flex min-h-[calc(100vh-3rem)] flex-col overflow-hidden px-6 py-6 sm:px-7">
+        <div className="mb-7 flex items-start justify-between gap-4">
+          <div className="max-w-[30rem]">
+            <p className="text-[11px] uppercase tracking-[0.34em] text-[color:var(--color-ink-soft)]">
               Groups Archive
             </p>
-            <h2 className="mt-2 font-[var(--font-family-display)] text-4xl font-semibold">
+            <h2 className="mt-3 font-[var(--font-family-display)] text-4xl font-semibold tracking-[-0.05em] text-[color:var(--color-accent-strong)] sm:text-[2.85rem]">
               Stacked Sessions
             </h2>
+            <p className="mt-3 text-sm leading-6 text-[color:var(--color-ink-soft)]">
+              Restore captured browsing sessions with a quieter, more focused archive view.
+            </p>
           </div>
           {toolbar}
         </div>

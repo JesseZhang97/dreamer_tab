@@ -10,13 +10,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[color:var(--color-accent)] text-slate-950 shadow-[0_18px_36px_oklch(0.73_0.14_186_/_0.28)] hover:bg-[color:var(--color-accent-strong)]',
+    'border-[color:var(--color-accent-strong)] bg-[color:var(--color-accent-strong)] text-white shadow-[0_18px_40px_oklch(0.16_0.004_250_/_0.22)] hover:bg-[color:var(--color-accent)] hover:border-[color:var(--color-accent)]',
   secondary:
-    'bg-white/60 text-[color:var(--color-ink)] hover:bg-white/80 dark:bg-white/8 dark:text-white dark:hover:bg-white/14',
+    'glass-chip text-[color:var(--color-ink)] hover:bg-white/78',
   ghost:
-    'bg-transparent text-[color:var(--color-ink-soft)] hover:bg-white/40 dark:text-white/75 dark:hover:bg-white/8',
+    'border-[color:oklch(0.2_0.01_250_/_0.08)] bg-white/22 text-[color:var(--color-ink-soft)] shadow-[inset_0_1px_0_oklch(1_0_0_/_0.54)] hover:bg-white/48 hover:text-[color:var(--color-ink)]',
   danger:
-    'bg-[color:var(--color-danger)] text-white hover:brightness-110',
+    'border-[color:var(--color-danger)]/18 bg-[color:var(--color-danger)]/12 text-[color:var(--color-danger)] hover:bg-[color:var(--color-danger)]/18',
 };
 
 export function Button({
@@ -29,7 +29,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-medium transition-transform duration-[var(--duration-fast)] ease-[var(--ease-spring)] hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50',
+        'focus-ring inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-transform duration-[var(--duration-fast)] ease-[var(--ease-spring)] hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45',
         VARIANT_STYLES[variant],
         className,
       )}

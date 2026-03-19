@@ -52,11 +52,11 @@ export function EditShortcutModal({ open, shortcut, onClose, onSubmit }: EditSho
         </>
       }
     >
-      <div className="flex items-center gap-4 rounded-[24px] border border-white/30 bg-white/35 p-4 dark:border-white/10 dark:bg-white/4">
+      <div className="glass-subtle flex items-center gap-4 rounded-[24px] p-4">
         <img src={preview} alt="" className="h-12 w-12 rounded-2xl" />
         <div>
           <div className="font-medium">{title.trim() || 'Untitled shortcut'}</div>
-          <div className="text-sm text-[color:var(--color-ink-soft)] dark:text-white/60">
+          <div className="text-sm text-[color:var(--color-ink-soft)]">
             {isValid ? url : 'Enter a valid https:// or http:// URL'}
           </div>
         </div>
